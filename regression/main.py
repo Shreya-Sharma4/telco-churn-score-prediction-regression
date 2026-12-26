@@ -9,6 +9,7 @@ from ml.logger import logger
 from ml.training.model_trainer import ModelTrainer
 from ml.evaluation.model_evaluation import ModelEvaluation
 
+
 logger.info("Regression project started")
 # Dataset path
 BASE_DIR = Path(__file__).resolve().parent
@@ -101,7 +102,26 @@ mae, mse, r2 = evaluator.evaluate_model(
     y_test
 )
 
-print("Linear Regression Results:")
+print("\nLinear Regression Results:")
+print("MAE:", mae)
+print("MSE:", mse)
+print("R2 Score:", r2)
+
+
+decision_tree_model = trainer.train_decision_tree(
+    X_train_processed,
+    y_train
+)
+
+print("Decision Tree model trained successfully.")
+
+mae, mse, r2 = evaluator.evaluate_model(
+    decision_tree_model,
+    X_test_processed,
+    y_test
+)
+
+print("\nDecision Tree Results:")
 print("MAE:", mae)
 print("MSE:", mse)
 print("R2 Score:", r2)

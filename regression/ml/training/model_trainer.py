@@ -1,4 +1,5 @@
 from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
 from ml.logger import logger
 
 class ModelTrainer:
@@ -7,4 +8,14 @@ class ModelTrainer:
         model = LinearRegression()
         model.fit(X_train, y_train)
         logger.info("Linear Regression training completed successfully")
+        return model
+
+    def train_decision_tree(self, X_train, y_train):
+        logger.info("Decision Tree training started")
+
+        model = DecisionTreeRegressor(random_state=42)
+        model.fit(X_train, y_train)
+
+        logger.info("Decision Tree training completed successfully")
+
         return model
