@@ -125,3 +125,21 @@ print("\nDecision Tree Results:")
 print("MAE:", mae)
 print("MSE:", mse)
 print("R2 Score:", r2)
+
+random_forest_model = trainer.train_random_forest(
+    X_train_processed,
+    y_train
+)
+
+print("Random Forest model trained successfully.")
+
+mae, mse, r2 = evaluator.evaluate_model(
+    random_forest_model,
+    X_test_processed,
+    y_test
+)
+
+print("Random Forest Results:")
+print("MAE:", mae)
+print("MSE:", mse)
+print("R2 Score:", r2)

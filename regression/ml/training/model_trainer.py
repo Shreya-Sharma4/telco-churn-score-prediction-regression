@@ -1,5 +1,6 @@
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
 from ml.logger import logger
 
 class ModelTrainer:
@@ -17,5 +18,15 @@ class ModelTrainer:
         model.fit(X_train, y_train)
 
         logger.info("Decision Tree training completed successfully")
+
+        return model
+
+    def train_random_forest(self, X_train, y_train):
+        logger.info("Random Forest training started")
+
+        model = RandomForestRegressor(random_state=42)
+        model.fit(X_train, y_train)
+
+        logger.info("Random Forest training completed successfully")
 
         return model
