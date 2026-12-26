@@ -6,6 +6,8 @@ from ml.training.train_test_split import DataSplitter
 from ml.preprocessing.feature_pipeline import FeaturePreprocessor
 import numpy as np
 from ml.logger import logger
+from ml.training.model_trainer import ModelTrainer
+from ml.evaluation.model_evaluation import ModelEvaluation
 
 logger.info("Regression project started")
 # Dataset path
@@ -81,3 +83,25 @@ print("Training contains NaN:", np.isnan(X_train_processed).any())
 print("Testing contains NaN:", np.isnan(X_test_processed).any())
 
 logger.info("Regression project pipeline completed successfully")
+
+
+trainer = ModelTrainer()
+
+linear_model = trainer.train_linear_regression(
+    X_train_processed, y_train
+)
+print("Linear Regression model trained successfully.")
+
+
+evaluator = ModelEvaluation()
+
+mae, mse, r2 = evaluator.evaluate_model(
+    linear_model,
+    X_test_processed,
+    y_test
+)
+
+print("Linear Regression Results:")
+print("MAE:", mae)
+print("MSE:", mse)
+print("R2 Score:", r2)
