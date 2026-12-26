@@ -1,6 +1,7 @@
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.svm import SVR
 from ml.logger import logger
 
 class ModelTrainer:
@@ -30,3 +31,14 @@ class ModelTrainer:
         logger.info("Random Forest training completed successfully")
 
         return model
+
+    def train_svr(self, X_train, y_train):
+        logger.info("SVR training started")
+
+        model = SVR()
+        model.fit(X_train, y_train)
+
+        logger.info("SVR training completed successfully")
+
+        return model
+    

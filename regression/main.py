@@ -139,7 +139,25 @@ mae, mse, r2 = evaluator.evaluate_model(
     y_test
 )
 
-print("Random Forest Results:")
+print("\nRandom Forest Results:")
+print("MAE:", mae)
+print("MSE:", mse)
+print("R2 Score:", r2)
+
+svr_model = trainer.train_svr(
+    X_train_processed,
+    y_train
+)
+
+print("SVR model trained successfully.")
+
+mae, mse, r2 = evaluator.evaluate_model(
+    svr_model,
+    X_test_processed,
+    y_test
+)
+
+print("\nSVR Results:")
 print("MAE:", mae)
 print("MSE:", mse)
 print("R2 Score:", r2)
