@@ -161,3 +161,21 @@ print("\nSVR Results:")
 print("MAE:", mae)
 print("MSE:", mse)
 print("R2 Score:", r2)
+
+xgboost_model = trainer.train_xgboost(
+    X_train_processed,
+    y_train
+)
+
+print("XGBoost model trained successfully.")
+
+mae, mse, r2 = evaluator.evaluate_model(
+    xgboost_model,
+    X_test_processed,
+    y_test
+)
+
+print("\nXGBoost Results:")
+print("MAE:", mae)
+print("MSE:", mse)
+print("R2 Score:", r2)

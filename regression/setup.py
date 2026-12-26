@@ -13,6 +13,7 @@ setup(
         "matplotlib",
         "seaborn",
         "scipy",
-        "Django"
+        "Django",
+        "xgboost",
     ]
 )
