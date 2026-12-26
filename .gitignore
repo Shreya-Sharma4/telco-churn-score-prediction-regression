@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+logs/
+db.sqlite3
+regression/data/raw/*.csv
