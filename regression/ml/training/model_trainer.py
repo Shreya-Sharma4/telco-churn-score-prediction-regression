@@ -6,6 +6,25 @@ from xgboost import XGBRegressor
 from ml.logger import logger
 
 class ModelTrainer:
+
+    def get_linear_regression(self):
+        return LinearRegression()
+    
+    def get_decision_tree(self):
+        return DecisionTreeRegressor(random_state=42)
+
+    def get_random_forest(self):
+        return RandomForestRegressor(random_state=42)
+
+    def get_svr(self):
+        return SVR()
+
+    def get_xgboost(self):
+        return XGBRegressor(
+            random_state=42,
+            objective="reg:squarederror"
+        )
+
     def train_linear_regression(self, X_train, y_train):
         logger.info("Linear Regression training started")
         model = LinearRegression()

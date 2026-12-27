@@ -8,6 +8,7 @@ import numpy as np
 from ml.logger import logger
 from ml.training.model_trainer import ModelTrainer
 from ml.evaluation.model_evaluation import ModelEvaluation
+from ml.evaluation.cross_validation import CrossValidation
 
 
 logger.info("Regression project started")
@@ -87,6 +88,65 @@ logger.info("Regression project pipeline completed successfully")
 
 
 trainer = ModelTrainer()
+evaluator = ModelEvaluation()
+cross_validator = CrossValidation()
+
+# Linear Regression Cross-Validation
+linear_cv_model = trainer.get_linear_regression()
+
+cv_scores, mean_cv_score = cross_validator.perform_cross_validation(
+    linear_cv_model,
+    X_train_processed,
+    y_train
+)
+
+print("\nLinear Regression Cross-Validation:")
+print("Fold Scores:", cv_scores)
+print("Mean CV R2:", mean_cv_score)
+
+# Decision Tree Cross-Validation
+decision_tree_cv_model = trainer.get_decision_tree()
+dt_scores, dt_mean_score = cross_validator.perform_cross_validation(
+    decision_tree_cv_model, X_train_processed, y_train
+)
+
+print("\nDecision Tree Cross-Validation:")
+print("Fold Scores:", dt_scores)
+print("Mean CV R2:", dt_mean_score)
+
+
+# Random Forest Cross-Validation
+random_forest_cv_model = trainer.get_random_forest()
+rf_scores, rf_mean_score = cross_validator.perform_cross_validation(
+    random_forest_cv_model, X_train_processed, y_train
+)
+
+print("\nRandom Forest Cross-Validation:")
+print("Fold Scores:", rf_scores)
+print("Mean CV R2:", rf_mean_score)
+
+
+# SVR Cross-Validation
+svr_cv_model = trainer.get_svr()
+svr_scores, svr_mean_score = cross_validator.perform_cross_validation(
+    svr_cv_model, X_train_processed, y_train
+)
+
+print("\nSVR Cross-Validation:")
+print("Fold Scores:", svr_scores)
+print("Mean CV R2:", svr_mean_score)
+
+
+# XGBoost Cross-Validation
+xgboost_cv_model = trainer.get_xgboost()
+xgb_scores, xgb_mean_score = cross_validator.perform_cross_validation(
+    xgboost_cv_model, X_train_processed, y_train
+)
+
+print("\nXGBoost Cross-Validation:")
+print("Fold Scores:", xgb_scores)
+print("Mean CV R2:", xgb_mean_score)
+
 
 linear_model = trainer.train_linear_regression(
     X_train_processed, y_train
@@ -94,13 +154,14 @@ linear_model = trainer.train_linear_regression(
 print("Linear Regression model trained successfully.")
 
 
-evaluator = ModelEvaluation()
+# evaluator = ModelEvaluation()
 
 mae, mse, r2 = evaluator.evaluate_model(
     linear_model,
     X_test_processed,
     y_test
 )
+
 
 print("\nLinear Regression Results:")
 print("MAE:", mae)
