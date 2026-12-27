@@ -4,6 +4,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.svm import SVR
 from xgboost import XGBRegressor
 from ml.logger import logger
+from ml.exceptions import ProjectException
 
 class ModelTrainer:
 
@@ -26,51 +27,71 @@ class ModelTrainer:
         )
 
     def train_linear_regression(self, X_train, y_train):
-        logger.info("Linear Regression training started")
-        model = LinearRegression()
-        model.fit(X_train, y_train)
-        logger.info("Linear Regression training completed successfully")
-        return model
+        try:
+            logger.info("Linear Regression training started")
+            model = LinearRegression()
+            model.fit(X_train, y_train)
+            logger.info("Linear Regression training completed successfully")
+            return model
+        except Exception as e:
+            logger.exception("Linear Regression training failed")
+            raise ProjectException(f"Linear Regression training failed: {e}") from e
 
     def train_decision_tree(self, X_train, y_train):
-        logger.info("Decision Tree training started")
+        try:
+            logger.info("Decision Tree training started")
 
-        model = DecisionTreeRegressor(random_state=42)
-        model.fit(X_train, y_train)
+            model = DecisionTreeRegressor(random_state=42)
+            model.fit(X_train, y_train)
 
-        logger.info("Decision Tree training completed successfully")
+            logger.info("Decision Tree training completed successfully")
 
-        return model
+            return model
+        except Exception as e:
+            logger.exception("Decision Tree training failed")
+            raise ProjectException(f"Decision Tree training failed: {e}") from e
 
     def train_random_forest(self, X_train, y_train):
-        logger.info("Random Forest training started")
+        try:
+            logger.info("Random Forest training started")
 
-        model = RandomForestRegressor(random_state=42)
-        model.fit(X_train, y_train)
+            model = RandomForestRegressor(random_state=42)
+            model.fit(X_train, y_train)
 
-        logger.info("Random Forest training completed successfully")
+            logger.info("Random Forest training completed successfully")
 
-        return model
+            return model
+        except Exception as e:
+            logger.exception("Random Forest training failed")
+            raise ProjectException(f"Random Forest training failed: {e}") from e
 
     def train_svr(self, X_train, y_train):
-        logger.info("SVR training started")
+        try:
+            logger.info("SVR training started")
 
-        model = SVR()
-        model.fit(X_train, y_train)
+            model = SVR()
+            model.fit(X_train, y_train)
 
-        logger.info("SVR training completed successfully")
+            logger.info("SVR training completed successfully")
 
-        return model
+            return model
+        except Exception as e:
+            logger.exception("SVR training failed")
+            raise ProjectException(f"SVR training failed: {e}") from e        
 
     def train_xgboost(self, X_train, y_train):
-        logger.info("XGBoost training started")
+        try:
+            logger.info("XGBoost training started")
 
-        model = XGBRegressor(
-            random_state=42,
-            objective="reg:squarederror"
-        )
-        model.fit(X_train, y_train)
+            model = XGBRegressor(
+                random_state=42,
+                objective="reg:squarederror"
+            )
+            model.fit(X_train, y_train)
 
-        logger.info("XGBoost training completed successfully")
+            logger.info("XGBoost training completed successfully")
 
-        return model 
+            return model 
+        except Exception as e:
+            logger.exception("XGBoost training failed")
+            raise ProjectException(f"XGBoost training failed: {e}") from e

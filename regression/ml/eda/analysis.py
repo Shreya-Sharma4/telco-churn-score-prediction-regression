@@ -58,12 +58,16 @@ class EDA:
         print(df[numerical_columns].describe())
         logger.info("Numerical analysis completed")
 
+    selected_columns = ["Tenure Months","Monthly Charges","Churn Score","CLTV"]
+
     #tells us how strongly two numerical variables are related
     def correlation_analysis(self, df):
         logger.info("Correlation analysis started")
         print("\n--- Correlation Analysis ---")
         numerical_df = df.select_dtypes(include="number")
         correlation = numerical_df.corr()
+        print(correlation)
+        logger.info(f"\nCorrelation Matrix:\n{correlation}")
         logger.info("Correlation analysis completed")
 
     selected_columns = ["Tenure Months","Monthly Charges","Churn Score","CLTV"]

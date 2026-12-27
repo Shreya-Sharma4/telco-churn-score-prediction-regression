@@ -9,26 +9,36 @@ from ml.logger import logger
 from ml.training.model_trainer import ModelTrainer
 from ml.evaluation.model_evaluation import ModelEvaluation
 from ml.evaluation.cross_validation import CrossValidation
+from ml.exceptions import ProjectException
+import joblib
 
 
 logger.info("Regression project started")
 # Dataset path
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "raw" / "Telco_customer_churn.csv"
+MODEL_DIR = BASE_DIR / "models"
+MODEL_DIR.mkdir(exist_ok=True)
 
 # Load dataset
 ingestion = DataIngestion()
 df = ingestion.load_data(DATA_PATH)
 
 # Perform EDA
-eda = EDA()
-eda.dataset_overview(df)
-eda.missing_values(df)
-eda.statistical_analysis(df)
-eda.duplicate_analysis(df)
-eda.categorical_analysis(df)
-eda.numerical_analysis(df)
-eda.correlation_analysis(df)
+try:
+    eda = EDA()
+    eda.dataset_overview(df)
+    eda.missing_values(df)
+    eda.statistical_analysis(df)
+    eda.duplicate_analysis(df)
+    eda.categorical_analysis(df)
+    eda.numerical_analysis(df)
+    eda.correlation_analysis(df)
+
+except Exception as e:
+    logger.exception("EDA failed")
+    raise ProjectException(f"EDA failed: {e}") from e
+
 
 #data preprocessing
 preprocessing = DataPreprocessing()
@@ -48,9 +58,9 @@ print("\nUpdated Dataset Shape:", df.shape)
 preprocessing.identify_categorical_columns(df)
 
 # Visualizations
-# eda.plot_numerical_distributions(df)
-# eda.plot_boxplots(df)
-# eda.plot_correlation_heatmap(df)
+eda.plot_numerical_distributions(df)
+eda.plot_boxplots(df)
+eda.plot_correlation_heatmap(df)
 
 # Separate features and target
 X = df.drop(columns=["Churn Score"])
@@ -83,8 +93,6 @@ print("Processed Training Shape:", X_train_processed.shape)
 print("Processed Testing Shape:", X_test_processed.shape)
 print("Training contains NaN:", np.isnan(X_train_processed).any())
 print("Testing contains NaN:", np.isnan(X_test_processed).any())
-
-logger.info("Regression project pipeline completed successfully")
 
 
 trainer = ModelTrainer()
@@ -274,3 +282,16 @@ print("MSE:", mse)
 print("R2 Score:", r2)
 
 evaluator.compare_models(results)
+logger.info("Regression project pipeline completed successfully")
+
+# Save preprocessing transformer
+joblib.dump(preprocessor, MODEL_DIR / "preprocessor.pkl")
+
+# Save trained models
+joblib.dump(linear_model, MODEL_DIR / "linear_regression.pkl")
+joblib.dump(decision_tree_model, MODEL_DIR / "decision_tree.pkl")
+joblib.dump(random_forest_model, MODEL_DIR / "random_forest.pkl")
+joblib.dump(svr_model, MODEL_DIR / "svr.pkl")
+joblib.dump(xgboost_model, MODEL_DIR / "xgboost.pkl")
+
+logger.info("All models and preprocessor saved successfully")

@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'predictor/css/style.css' %}">
+    <title>Customer Churn Score Prediction</title>
+</head>
+<body>
+
+    <header class="page-header">
+    <h1>Customer Churn Score Prediction</h1>
+    <p>Enter customer details to estimate their churn score.</p>
+    </header>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-section">
+    <h2>Customer Information</h2>
+    <div class="form-grid">
+    {% for field in form %}
+        {% if field.name == "Gender" or field.name == "Senior_Citizen" or field.name == "Partner" or field.name == "Dependents" or field.name == "Tenure_Months" %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endif %}
+    {% endfor %}
+    </div>
+</div>
+
+<div class="form-section">
+    <h2>Services</h2>
+    <div class="form-grid">
+    {% for field in form %}
+        {% if field.name == "Phone_Service" or field.name == "Multiple_Lines" or field.name == "Internet_Service" or field.name == "Online_Security" or field.name == "Online_Backup" or field.name == "Device_Protection" or field.name == "Tech_Support" or field.name == "Streaming_TV" or field.name == "Streaming_Movies" %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endif %}
+    {% endfor %}
+    </div>
+</div>
+
+<div class="form-section">
+    <h2>Account & Billing</h2>
+    <div class="form-grid">
+    {% for field in form %}
+        {% if field.name == "Contract" or field.name == "Paperless_Billing" or field.name == "Payment_Method" or field.name == "Monthly_Charges" or field.name == "Total_Charges" or field.name == "CLTV" %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endif %}
+    {% endfor %}
+    </div>
+</div>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if predictions %}
+    <div class="results-section">
+        <h2>Prediction Results</h2>
+
+        {% for model, score in predictions.items %}
+            <div class="result-item">
+                <span>{{ model }}</span>
+                <strong>{{ score }}</strong>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+</body>
+</html>
