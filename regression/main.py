@@ -90,6 +90,7 @@ logger.info("Regression project pipeline completed successfully")
 trainer = ModelTrainer()
 evaluator = ModelEvaluation()
 cross_validator = CrossValidation()
+results = []
 
 # Linear Regression Cross-Validation
 linear_cv_model = trainer.get_linear_regression()
@@ -153,15 +154,18 @@ linear_model = trainer.train_linear_regression(
 )
 print("Linear Regression model trained successfully.")
 
-
-# evaluator = ModelEvaluation()
-
 mae, mse, r2 = evaluator.evaluate_model(
     linear_model,
     X_test_processed,
     y_test
 )
-
+results.append({
+    "Model": "Linear Regression",
+    "Mean CV R2": mean_cv_score,
+    "Test MAE": mae,
+    "Test MSE": mse,
+    "Test R2": r2
+})
 
 print("\nLinear Regression Results:")
 print("MAE:", mae)
@@ -181,6 +185,13 @@ mae, mse, r2 = evaluator.evaluate_model(
     X_test_processed,
     y_test
 )
+results.append({
+    "Model": "Decision Tree",
+    "Mean CV R2": dt_mean_score,
+    "Test MAE": mae,
+    "Test MSE": mse,
+    "Test R2": r2
+})
 
 print("\nDecision Tree Results:")
 print("MAE:", mae)
@@ -199,6 +210,13 @@ mae, mse, r2 = evaluator.evaluate_model(
     X_test_processed,
     y_test
 )
+results.append({
+    "Model": "Random Forest",
+    "Mean CV R2": rf_mean_score,
+    "Test MAE": mae,
+    "Test MSE": mse,
+    "Test R2": r2
+})
 
 print("\nRandom Forest Results:")
 print("MAE:", mae)
@@ -217,6 +235,13 @@ mae, mse, r2 = evaluator.evaluate_model(
     X_test_processed,
     y_test
 )
+results.append({
+    "Model": "SVR",
+    "Mean CV R2": svr_mean_score,
+    "Test MAE": mae,
+    "Test MSE": mse,
+    "Test R2": r2
+})
 
 print("\nSVR Results:")
 print("MAE:", mae)
@@ -235,8 +260,17 @@ mae, mse, r2 = evaluator.evaluate_model(
     X_test_processed,
     y_test
 )
+results.append({
+    "Model": "XGBoost",
+    "Mean CV R2": xgb_mean_score,
+    "Test MAE": mae,
+    "Test MSE": mse,
+    "Test R2": r2
+})
 
 print("\nXGBoost Results:")
 print("MAE:", mae)
 print("MSE:", mse)
 print("R2 Score:", r2)
+
+evaluator.compare_models(results)

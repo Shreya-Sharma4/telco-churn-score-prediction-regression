@@ -1,5 +1,6 @@
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from ml.logger import logger
+import pandas as pd
 
 class ModelEvaluation:
 
@@ -16,3 +17,12 @@ class ModelEvaluation:
         logger.info("Model evaluation completed")
 
         return mae, mse, r2
+
+    def compare_models(self, results):
+
+        comparison = pd.DataFrame(results)
+
+        print("\n--- Model Comparison ---")
+        print(comparison.to_string(index=False))
+
+        return comparison
