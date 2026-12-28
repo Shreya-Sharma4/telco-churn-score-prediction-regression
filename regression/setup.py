@@ -13,7 +13,6 @@ setup(
         "matplotlib==3.11.2",
         "seaborn==0.13.2",
         "scikit-learn==1.10.0",
-        "scipy==1.18.1",
         "Django==6.1.4",
         "xgboost==3.5.0",
     ],
